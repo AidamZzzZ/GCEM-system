@@ -1,0 +1,7 @@
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <p>Deseas eliminar este departamento?</p>
+    <button type="submit">Aceptar</button>
+</form>
+{% endblock content %}

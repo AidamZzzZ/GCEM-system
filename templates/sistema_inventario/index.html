@@ -1,0 +1,14 @@
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">aceptar</button>
+</form>
+
+<ul>
+{% for dep in departamentos %}
+    <li><a href="{% url "departamento" dep.pk %}">{{ dep.nombre }}</a></li>
+{% endfor %}
+</ul>
+{% endblock content %}
+
