@@ -5,7 +5,7 @@ from .models import Departamento, Objeto
 class DepartamentoForm(forms.ModelForm):
     class Meta:
         model = Departamento
-        fields = ["nombre", "descripcion"]
+        fields = ["nombre"]
 
 class ObjetoForm(forms.ModelForm):
     class Meta:

@@ -38,7 +38,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'sistema_inventario'
+    
+    # Apps
+    'sistema_inventario',
+
+    # Paquetes
+    "django_bootstrap5",
 ]
 
 MIDDLEWARE = [

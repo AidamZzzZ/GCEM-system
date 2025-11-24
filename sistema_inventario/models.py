@@ -3,7 +3,6 @@ from django.db import models
 # Create your models here.
 class Departamento(models.Model):
     nombre = models.CharField(unique=True, max_length=100)
-    descripcion = models.TextField()
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     fecha_actualizacion = models.DateTimeField(auto_now=True)
     

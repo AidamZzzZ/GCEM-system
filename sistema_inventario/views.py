@@ -3,7 +3,7 @@ from django.http import HttpResponse
 from .models import Departamento, Objeto
 from .forms import DepartamentoForm, ObjetoForm
 
-# Create your views here.
+
 def listar_crear_departamentos(request):
     if request.method == "POST":
         form = DepartamentoForm(request.POST)
@@ -50,6 +50,7 @@ def editar_apartamento(request, pk):
     else:
         form = DepartamentoForm(instance=departamento)
     context = {
+        'departamento': departamento,
         'form': form
     }
     return render(request, 'sistema_inventario/editar_departamento.html', context)
@@ -59,8 +60,10 @@ def eliminar_departamento(request, pk):
     if request.method == 'POST':
         departamento.delete()
         return redirect("index")
-    
-    return render(request, 'sistema_inventario/eliminar_departamento.html')
+    context = {
+        "departamento": departamento
+    }
+    return render(request, 'sistema_inventario/eliminar_departamento.html', context)
 
 def eliminar_objeto(request, pk):
     objeto = get_object_or_404(Objeto, pk=pk)
@@ -68,5 +71,8 @@ def eliminar_objeto(request, pk):
     if request.method == "POST":
         objeto.delete()
         return redirect("departamento", pk=departamento_pk)
-
-    return render(request, 'sistema_inventario/eliminar_objeto.html')
+    context = {
+        "objeto": objeto,
+        "departamento": departamento_pk
+    }
+    return render(request, 'sistema_inventario/eliminar_objeto.html', context)

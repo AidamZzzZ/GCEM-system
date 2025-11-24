@@ -1,7 +1,32 @@
+{% extends "base.html" %}
 {% block content %}
-<form method="post">
-    {% csrf_token %}
-    <p>Desea eliminar el objeto de este departamento?</p>
-    <button type="submit">Aceptar</button>
-</form>
+<div class="row justify-content-center mt-2">
+    <div class="col-md-6">
+        <!-- Tarjeta de advertencia -->
+        <div class="card border-danger mb-3">
+            <div class="card-header bg-danger text-white">
+                Confirmación
+            </div>
+            <div class="card-body text-center">
+                
+                <!-- La pregunta de tu imagen -->
+                <h5 class="card-title mb-4">¿Deseas eliminar este objeto?</h5>
+                
+                <!-- Mostramos el nombre para estar seguros -->
+                <p class="card-text text-muted">
+                    Se eliminará: <strong>{{ objeto.nombre }} #{{ objeto.codigo }}</strong>
+                </p>
+
+                <!-- Formulario POST para confirmar el borrado -->
+                <form method="post">
+                    {% csrf_token %}
+                    <!-- Botón Aceptar (Rojo por ser destructivo) -->
+                    <button type="submit" class="btn btn-danger">Aceptar</button>
+                    <!-- Botón Cancelar (Regresa a la lista) -->
+                    <a href="{% url 'departamento' departamento %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock content %}

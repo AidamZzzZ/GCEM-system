@@ -1,24 +1,106 @@
+{% extends "base.html" %}
+
+{# Load the tag library #}
+{% load django_bootstrap5 %}
+
+{# Load CSS and JavaScript #}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
 {% block content %}
 
-{{departamento.nombre}}
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <div class="d-flex flex-column">
+        <span class="h4 fw-bold text-dark mb-0 text-capitalize">
+            {{ departamento.nombre }}
+        </span>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'editar_departamento' departamento.id %}" class="btn btn-primary">
+            <i class="bi bi-eye"></i> Editar
+        </a>
 
-<a href="{% url "editar_departamento" departamento.id %}">Editar</a>
-<a href="{% url "eliminar_departamento" departamento.id %}">Eliminar</a>
-<h2>Crear objetos</h2>
-<form method="post">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Enviar</button>
-</form>
+        <a href="{% url 'eliminar_departamento' departamento.id %}" class="btn btn-outline-danger">
+            Eliminar
+        </a>
+    </div>
+</div>
 
-<ul>
-    {% for obj in departamento.objetos.all %}
-        <li>
-            {{ obj.nombre }}
-            {{ obj.codigo }}
-            <a href="{% url "eliminar_objeto" obj.id %}">Eliminar</a>
-        </li>
-    {% endfor %}
-</ul>
+<hr/>
 
+<div class="modal fade" id="crearModal" tabindex="-1" aria-labelledby="crearModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <h5 class="modal-title" id="crearModalLabel">Nuevo Artículo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="" class="form-label">
+                            Nombre:
+                        </label>
+                        {{ form.nombre }}
+                        <div class="text-danger">{{ form.articulo.errors }}</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="" class="form-label">
+                            Codigo:
+                        </label>
+                        {{ form.codigo }}
+                        <div class="text-danger">{{ form.codigo.errors }}</div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<h3 class="mb-2">Listado de Productos</h3>
+    <button type="button" class="btn btn-primary mt-2 mb-2" data-bs-toggle="modal" data-bs-target="#crearModal">
+        Agregar Articulos
+    </button>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Artículo</th>
+                    <th scope="col">Código</th>
+                    <th scope="col" class="text-center">Eliminar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for obj in departamento.objetos.all %}
+                <tr>
+                    <!-- Nombre del Artículo -->
+                    <td>{{ obj.nombre }}</td>
+                    
+                    <!-- Código -->
+                    <td>{{ obj.codigo }}</td>
+                    
+                    <!-- Botón de Eliminar (Tachito) -->
+                    <td class="text-center">
+                        <!-- Usamos un formulario para que sea seguro eliminar -->
+                        <a href="{% url "eliminar_objeto" obj.id %}">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No hay productos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock content %}

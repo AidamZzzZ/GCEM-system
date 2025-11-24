@@ -1,14 +1,82 @@
-{% block content %}
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">aceptar</button>
-</form>
+{% extends "base.html" %}
 
-<ul>
-{% for dep in departamentos %}
-    <li><a href="{% url "departamento" dep.pk %}">{{ dep.nombre }}</a></li>
-{% endfor %}
-</ul>
+{% block content %}
+<div class="container mt-3 mb-3">
+  <div class="d-flex justify-content-between align-items-center">
+    
+    <h4 class="mb-0">Gestión Centralizada de Evidencia y Materiales</h4>
+    
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalDepartamento">
+      Crear nuevo departamento
+    </button>
+
+  </div>
+</div>
+
+<div class="modal fade" id="modalDepartamento" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      
+      <!-- Cabecera del Modal -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel">Nuevo Departamento</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Cuerpo del Modal (Aquí va tu formulario) -->
+      <div class="modal-body">
+        <form method="post" id="formDepartamento">
+            {% csrf_token %}
+          <div class="mb-3">
+            <label for="nombreInput" class="form-label">Nombre del departamento</label>
+            {{ form.nombre }}
+          </div>
+          <!-- Puedes agregar más campos aquí si es necesario -->
+        </form>
+      </div>
+
+      <!-- Pie del Modal (Botones de acción) -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <!-- El botón de guardar puede enviar el formulario -->
+        <button type="submit" form="formDepartamento" class="btn btn-primary">Guardar departamento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+<div class="table-responsive">
+    <table class="table table-striped table-hover border">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Nombre del Departamento</th>
+                <!-- Puedes agregar más columnas aquí si necesitas (ej. Acciones) -->
+            </tr>
+        </thead>
+        <tbody>
+            {# Iniciamos el bucle de Django #}
+            {% for departamento in departamentos %}
+                <tr>
+                    <td>
+                        <!-- Asumo que quieres mantener el enlace como en tu imagen -->
+                        <!-- Ajusta 'departamento.id' según tu url real -->
+                        <a href="{% url "departamento" departamento.pk %}" class="text-decoration-none">
+                            {{ departamento.nombre }}
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                {# Esto se muestra si la lista está vacía #}
+                <tr>
+                    <td class="text-center text-muted py-4">
+                        No existen departamentos agregados
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
 {% endblock content %}
 

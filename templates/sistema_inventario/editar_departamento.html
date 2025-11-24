@@ -1,8 +1,36 @@
+{% extends "base.html" %}
 {% block content %}
-<form method="post">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Aceptar</button>
-</form>
+<div class="row justify-content-center mt-2">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-light">
+                <strong>Editar Departamento</strong>
+            </div>
+            <div class="card-body">
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Campo Nombre -->
+                    <div class="mb-3">
+                        <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                            {{ form.nombre.label }}
+                        </label>
+                        {{ form.nombre }}
+                        <div class="text-danger">{{ form.nombre.errors }}</div>
+                    </div>
 
+                    <!-- Botón Aceptar (como en tu imagen) -->
+                    <button type="submit" class="btn btn-outline-dark">
+                        Aceptar
+                    </button>
+                    
+                    <!-- Opcional: Botón cancelar -->
+                    <a href="{% url 'departamento' departamento.pk %}" class="btn btn-link text-decoration-none">Cancelar</a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock content %}
